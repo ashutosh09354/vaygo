@@ -1,9 +1,9 @@
 import {useState,useEffect} from 'react'
 import {Menu,X,LogOut,UserRound} from 'lucide-react'
-import {BRAND,LINKS} from '../data'
+import {LINKS} from '../data'
 import {useAuth} from '../auth/AuthContext'
 import AuthModal from './AuthModal'
-export const Logo=()=> <a href="#home" className="text-2xl font-extrabold tracking-tight">{BRAND}</a>
+import Logo from './Logo'
 export default function Navbar(){
  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false)
  const [authMode,setAuthMode]=useState(null)

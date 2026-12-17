@@ -4,6 +4,8 @@ import {DRIVERS,POPULAR_PLACES,RIDES} from '../data'
 import MapPicker from './MapPicker'
 import Checkout from './Checkout'
 import PaymentOptions, {PAYMENT_METHODS,formatMoney} from './PaymentOptions'
+import AuthModal from './AuthModal'
+import {useAuth} from '../auth/AuthContext'
 
 function haversineKm(a,b){
  const R=6371,toRad=d=>d*Math.PI/180
@@ -37,6 +39,7 @@ function calcFare(r,km){
 }
 
 export default function Hero({ride,setRide,onCheckoutChange}){
+ const {user}=useAuth()
  const [trip,setTrip]=useState({from:'',to:''})
  const [coords,setCoords]=useState({from:null,to:null})
  const [mapQuery,setMapQuery]=useState({from:'',to:''})
@@ -51,12 +54,25 @@ export default function Hero({ride,setRide,onCheckoutChange}){
  const [showRouteMap,setShowRouteMap]=useState(false)
  const [paymentMethod,setPaymentMethod]=useState('cash')
  const [checkout,setCheckout]=useState(null)
+ const [authOpen,setAuthOpen]=useState(false)
+ const [resumeCheckout,setResumeCheckout]=useState(false)
  const abortRef=useRef(null)
 
  const r=RIDES.find(x=>x.id===ride)||RIDES[0]
  const km=estimateKm(trip.from,trip.to,coords)
  const fare=calcFare(r,km)
  const travelMin=km?Math.max(6,Math.round((km/r.speedKmh)*60)):null
+
+ useEffect(()=>{
+  if(!user){setCheckout(null);onCheckoutChange(false)}
+ },[user,onCheckoutChange])
+
+ useEffect(()=>{
+  if(user&&resumeCheckout){
+   setResumeCheckout(false)
+   openCheckout()
+  }
+ },[user,resumeCheckout])
 
  useEffect(()=>{
   if(!activeField){setSuggestions([]);setSearchingPlaces(false);return}
@@ -141,6 +157,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
  }
 
  const openCheckout=()=>{
+  if(!user){setAuthOpen(true);return}
   const from=trip.from.trim(),to=trip.to.trim()
   const dist=estimateKm(from,to,coords)
   setCheckout({
@@ -200,7 +217,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
   ?`https://maps.google.com/maps?saddr=${encodeURIComponent(mapQuery.from)}&daddr=${encodeURIComponent(mapQuery.to)}&output=embed`
   :`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery.from||mapQuery.to||'Bengaluru, India')}&z=${mapQuery.from||mapQuery.to?14:12}&output=embed`
 
- if(checkout)return <Checkout trip={checkout} initialPayment={paymentMethod} onBack={method=>{setPaymentMethod(method);closeCheckout()}} onConfirm={confirmBooking} onViewRide={closeCheckout}/>
+ if(checkout&&user)return <Checkout trip={checkout} initialPayment={paymentMethod} onBack={method=>{setPaymentMethod(method);closeCheckout()}} onConfirm={confirmBooking} onViewRide={closeCheckout}/>
 
  return <section id="home" className="relative overflow-hidden">
   <div className="wrap relative grid gap-8 py-8 lg:grid-cols-2 lg:py-14">
@@ -213,7 +230,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
         <label className="flex items-center gap-3 rounded-lg bg-paper px-4">
          <MapPin aria-hidden="true" size={18} className="shrink-0 text-purple"/>
          <span className="sr-only">Pickup location</span>
-         <input id="pickup-location" autoComplete="off" value={trip.from} onFocus={()=>setActiveField('from')} onBlur={()=>setActiveField(f=>f==='from'?null:f)} onChange={e=>{setTrip({...trip,from:e.target.value});setCoords(c=>({...c,from:null}));setActiveField('from');setMsg('')}} onKeyDown={e=>e.key==='Escape'&&setActiveField(null)} placeholder="Enter pickup location" className="w-full bg-transparent py-3.5 outline-none"/>
+         <input id="pickup-location" autoComplete="off" value={trip.from} onFocus={()=>setActiveField('from')} onBlur={()=>setActiveField(f=>f==='from'?null:f)} onChange={e=>{setTrip({...trip,from:e.target.value});setCoords(c=>({...c,from:null}));setActiveField('from');setMsg('')}} onKeyDown={e=>e.key==='Escape'&&setActiveField(null)} placeholder="Enter pickup location" className="h-16 min-w-0 w-full bg-transparent py-5 text-base outline-none sm:text-lg"/>
          <button type="button" onClick={useCurrentLocation} disabled={locating} aria-label="Use my current location" title="Use my current location" className="shrink-0 rounded-md p-1 text-purple hover:bg-purple/10 disabled:opacity-60">{locating?<LoaderCircle size={18} className="animate-spin"/>:<LocateFixed size={18}/>}</button>
         </label>
         {activeField==='from'&&<ul role="listbox" aria-label="Pickup suggestions" className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-ink/10 bg-white shadow-xl">
@@ -227,7 +244,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
         <label className="flex items-center gap-3 rounded-lg bg-paper px-4">
          <MapPin aria-hidden="true" size={18} className="shrink-0 text-ink"/>
          <span className="sr-only">Drop location</span>
-         <input id="drop-location" autoComplete="off" value={trip.to} onFocus={()=>setActiveField('to')} onBlur={()=>setActiveField(f=>f==='to'?null:f)} onChange={e=>{setTrip({...trip,to:e.target.value});setCoords(c=>({...c,to:null}));setActiveField('to');setMsg('')}} onKeyDown={e=>e.key==='Escape'&&setActiveField(null)} placeholder="Enter drop location" className="w-full bg-transparent py-3.5 outline-none"/>
+         <input id="drop-location" autoComplete="off" value={trip.to} onFocus={()=>setActiveField('to')} onBlur={()=>setActiveField(f=>f==='to'?null:f)} onChange={e=>{setTrip({...trip,to:e.target.value});setCoords(c=>({...c,to:null}));setActiveField('to');setMsg('')}} onKeyDown={e=>e.key==='Escape'&&setActiveField(null)} placeholder="Enter drop location" className="h-16 min-w-0 w-full bg-transparent py-5 text-base outline-none sm:text-lg"/>
         </label>
         {activeField==='to'&&<ul role="listbox" aria-label="Drop suggestions" className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-ink/10 bg-white shadow-xl">
          <li><button type="button" onMouseDown={e=>{e.preventDefault();setActiveField(null);setMapPickerField('to')}} className="flex w-full items-center gap-2.5 bg-paper/70 px-3.5 py-2.5 text-left text-sm font-bold text-purple hover:bg-lime/40"><MapPin size={16} className="shrink-0"/>Set location on map</button></li>
@@ -261,7 +278,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
       })}
       <div className="border-t border-ink/10 pt-4"><PaymentOptions value={paymentMethod} onChange={setPaymentMethod}/></div>
       <button type="button" onClick={openCheckout} disabled={!!booking&&booking.status!=='completed'} className="btn mt-2 w-full bg-lime text-ink disabled:opacity-60">Book {r.name}</button>
-      <p className="text-center text-xs text-ink/55">Review your trip and payment at checkout.</p>
+      <p className="text-center text-xs text-ink/55">{user?'Review your trip and payment at checkout.':'Log in or sign up to book your ride.'}</p>
      </div>
     </div>}
    </div>
@@ -343,6 +360,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
     </div>
    </div>
   </div>
+  {authOpen&&<AuthModal initialMode="login" onClose={()=>{setAuthOpen(false);setResumeCheckout(false)}} onSuccess={()=>{setAuthOpen(false);setResumeCheckout(true)}}/>}
   {mapPickerField&&<MapPicker field={mapPickerField} initialCoords={coords[mapPickerField]} onClose={()=>setMapPickerField(null)} onConfirm={(label,point)=>{
    setTrip(t=>({...t,[mapPickerField]:label}))
    setCoords(c=>({...c,[mapPickerField]:point}))

@@ -1,8 +1,9 @@
 import {useEffect, useRef, useState} from 'react'
-import {Eye, EyeOff, LoaderCircle, Navigation, X} from 'lucide-react'
+import {Eye, EyeOff, LoaderCircle, X} from 'lucide-react'
 import {useAuth} from '../auth/AuthContext'
+import Logo from './Logo'
 
-export default function AuthModal({initialMode, onClose}) {
+export default function AuthModal({initialMode, onClose, onSuccess = onClose}) {
   const {authenticate} = useAuth()
   const [mode, setMode] = useState(initialMode)
   const [form, setForm] = useState({name: '', email: '', password: '', confirm: ''})
@@ -46,7 +47,7 @@ export default function AuthModal({initialMode, onClose}) {
     setError('')
     try {
       await authenticate(mode, form)
-      onClose()
+      onSuccess()
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.')
     } finally {
@@ -59,7 +60,7 @@ export default function AuthModal({initialMode, onClose}) {
   return <dialog ref={dialogRef} aria-labelledby="auth-title" aria-describedby="auth-description" onCancel={event => {if (busy) event.preventDefault(); else onClose()}} onClick={event => {if (event.target === event.currentTarget && !busy) onClose()}} className="auth-dialog w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm">
     <div className="relative p-6 sm:p-8">
       <button type="button" onClick={onClose} disabled={busy} aria-label="Close account form" className="absolute right-4 top-4 rounded-full p-2 hover:bg-paper disabled:opacity-50"><X size={20}/></button>
-      <span className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-purple text-lime"><Navigation size={25} aria-hidden="true"/></span>
+      <div className="mb-5"><Logo/></div>
       <h2 id="auth-title" className="text-3xl font-extrabold tracking-tight">{signup ? 'Create your account' : 'Welcome back'}</h2>
       <p id="auth-description" className="mt-2 text-sm text-ink/65">{signup ? 'Join VAYGO and get ready for your next ride.' : 'Log in to your VAYGO account.'}</p>
       <form onSubmit={submit} className="mt-6" aria-busy={busy}>
@@ -80,7 +81,6 @@ export default function AuthModal({initialMode, onClose}) {
         </fieldset>
       </form>
       <p className="mt-5 text-center text-sm text-ink/70">{signup ? 'Already have an account?' : 'New to VAYGO?'}{' '}<button type="button" disabled={busy} onClick={changeMode} className="rounded font-bold text-purple hover:underline disabled:opacity-50">{signup ? 'Log in' : 'Sign up'}</button></p>
-      <p className="mt-5 rounded-lg bg-paper p-3 text-xs leading-relaxed text-ink/65">Frontend demo: accounts are saved only in this browser. Use a password you don’t use elsewhere. Clearing browser data removes your account.</p>
     </div>
   </dialog>
 }
