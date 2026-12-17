@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState} from 'react'
 import {ArrowLeft, ArrowRight, Banknote, Check, CheckCircle2, Clock, LoaderCircle, MapPin, Navigation, ReceiptText} from 'lucide-react'
-import PaymentOptions, {formatMoney, PAYMENT_METHODS} from './PaymentOptions'
-import CardDetails from './CardDetails'
-import CardOtp from './CardOtp'
+import PaymentOptions, {formatMoney, PAYMENT_METHODS} from '../components/PaymentOptions'
+import CardDetails from '../components/CardDetails'
+import CardOtp from '../components/CardOtp'
 import {emptyCard, validateCard} from '../card'
 
 export default function Checkout({trip, initialPayment, onBack, onConfirm, onViewRide}) {

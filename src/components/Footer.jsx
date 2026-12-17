@@ -1,7 +1,7 @@
 import {BRAND} from '../data'
 import Logo from './Logo'
 export default function Footer(){
- const cols={'Quick links':[['Home','home'],['About Us','about'],['Book a Ride','home'],['Careers','careers']],'Services':[['Bike Taxi','services'],['Auto','services'],['Cab','services']],'Drive with us':[['Become a Partner','drive'],['Partner benefits','drive']]}
+ const cols={'Quick links':[['Home','home'],['About Us','about'],['Book a Ride','home'],['Careers','careers'],['FAQs','faq']],'Services':[['Bike Taxi','services'],['Auto','services'],['Cab','services']],'Drive with us':[['Become a Partner','drive'],['Partner benefits','drive']]}
  return <footer id="contact" className="bg-ink py-12 text-white"><div className="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
   <div><Logo onDark/><p className="mt-3 text-white/70">Move your city, your way.</p></div>
   {Object.entries(cols).map(([h,l])=><nav key={h} aria-label={h}><h3 className="mb-3 font-bold text-lime">{h}</h3>{l.map(([t,id])=><a key={t} href={'#'+id} className="block py-1 hover:text-lime">{t}</a>)}</nav>)}

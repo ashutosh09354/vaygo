@@ -1,6 +1,8 @@
 # VAYGO
 Run: `npm install && npm run dev`
 
+Source layout: `src/pages/` contains Home, Careers, PrivacyCenter, and Checkout. `src/components/` contains shared UI and homepage sections. `src/auth/` contains the account context. `src/App.jsx` chooses the page and renders the shared navigation and footer.
+
 Login and signup are frontend-only demos. Open **Log in** or **Sign up** in the navigation (inside the menu on mobile). Signup signs you in automatically; the navigation displays your name and a logout button. Sessions survive reloads in the same tab and end when the tab closes or you log out. Accounts remain in this browser until its site data is cleared.
 
 Login or signup is required to book a ride. Guests can enter a route and compare fares; clicking **Book** opens the account form. Successful login or signup continues to checkout with the selected route, ride, and payment method. Closing the account form leaves the ride selection intact. Logging out during checkout returns to ride selection.
