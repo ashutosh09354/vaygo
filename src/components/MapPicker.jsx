@@ -70,7 +70,7 @@ export default function MapPicker({field,initialCoords,onConfirm,onClose}){
   <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl">
    <div className="flex items-center justify-between border-b border-ink/10 px-5 py-3.5">
     <div>
-     <p className="text-xs font-bold uppercase tracking-wide text-purple">{isPickup?'Pickup Location':'Drop Location'}</p>
+     <p className="text-xs font-bold uppercase tracking-wide text-yellow-900">{isPickup?'Pickup Location':'Drop Location'}</p>
      <h2 className="text-lg font-extrabold">Drag map or tap to mark location</h2>
     </div>
     <button type="button" onClick={onClose} aria-label="Close map picker" className="rounded-full p-1.5 hover:bg-paper"><X size={18}/></button>
@@ -79,7 +79,7 @@ export default function MapPicker({field,initialCoords,onConfirm,onClose}){
     <div ref={mapEl} className="h-full w-full z-0"/>
     <div className="pointer-events-none absolute inset-0 z-[400] grid place-items-center">
      <div className="-translate-y-4 flex flex-col items-center">
-      <div className={`grid h-10 w-10 place-items-center rounded-full border-2 border-white shadow-lg ${isPickup?'bg-purple text-white':'bg-ink text-lime'}`}>
+      <div className={`grid h-10 w-10 place-items-center rounded-full border-2 border-white shadow-lg ${isPickup?'bg-yellow-400 text-ink':'bg-ink text-yellow-400'}`}>
        <MapPin size={20}/>
       </div>
       <span className="mt-0.5 h-2 w-2 rounded-full bg-ink/40"/>
@@ -88,10 +88,10 @@ export default function MapPicker({field,initialCoords,onConfirm,onClose}){
    </div>
    <div className="border-t border-ink/10 p-4">
     <div className="mb-3 flex items-center gap-2.5 rounded-lg bg-paper px-3.5 py-2.5">
-     {loading?<LoaderCircle size={16} className="shrink-0 animate-spin text-purple"/>:<MapPin size={16} className={`shrink-0 ${isPickup?'text-purple':'text-ink'}`}/>}
+     {loading?<LoaderCircle size={16} className="shrink-0 animate-spin text-yellow-900"/>:<MapPin size={16} className={`shrink-0 ${isPickup?'text-yellow-900':'text-ink'}`}/>}
      <p className="truncate text-sm font-semibold text-ink">{address}</p>
     </div>
-    <button type="button" onClick={()=>onConfirm(address,center)} className="btn w-full bg-lime text-ink">
+    <button type="button" onClick={()=>onConfirm(address,center)} className="btn w-full btn-primary text-ink">
      Confirm {isPickup?'Pickup':'Drop'} Location
     </button>
    </div>

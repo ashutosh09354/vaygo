@@ -3,7 +3,7 @@ html{scroll-behavior:smooth;scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 section[id],footer{scroll-margin-top:72px}
 body{@apply bg-white text-ink font-sans antialiased}
-:focus-visible{outline:3px solid #6546F5;outline-offset:2px}
+:focus-visible{outline:3px solid #CA8A04;outline-offset:2px}
 .auth-dialog{scrollbar-width:none}
 .auth-dialog::-webkit-scrollbar{display:none}
 .faq-summary::-webkit-details-marker{display:none}
@@ -11,5 +11,6 @@ body{@apply bg-white text-ink font-sans antialiased}
 .wrap{@apply max-w-6xl mx-auto px-5}
 .h2{@apply text-3xl md:text-5xl font-extrabold tracking-tight leading-tight}
 .btn{@apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-bold transition hover:-translate-y-0.5}
+.btn-primary{@apply border border-yellow-500 bg-yellow-400 text-ink shadow-sm hover:bg-yellow-300}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

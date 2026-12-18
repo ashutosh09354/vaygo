@@ -228,18 +228,18 @@ export default function Hero({ride,setRide,onCheckoutChange}){
       <div className="relative space-y-2">
        <div className="relative">
         <label className="flex items-center gap-3 rounded-lg bg-paper px-4">
-         <MapPin aria-hidden="true" size={18} className="shrink-0 text-purple"/>
+         <MapPin aria-hidden="true" size={18} className="shrink-0 text-yellow-900"/>
          <span className="sr-only">Pickup location</span>
          <input id="pickup-location" autoComplete="off" value={trip.from} onFocus={()=>setActiveField('from')} onBlur={()=>setActiveField(f=>f==='from'?null:f)} onChange={e=>{setTrip({...trip,from:e.target.value});setCoords(c=>({...c,from:null}));setActiveField('from');setMsg('')}} onKeyDown={e=>e.key==='Escape'&&setActiveField(null)} placeholder="Enter pickup location" className="h-16 min-w-0 w-full bg-transparent py-5 text-base outline-none sm:text-lg"/>
-         <button type="button" onClick={useCurrentLocation} disabled={locating} aria-label="Use my current location" title="Use my current location" className="shrink-0 rounded-md p-1 text-purple hover:bg-purple/10 disabled:opacity-60">{locating?<LoaderCircle size={18} className="animate-spin"/>:<LocateFixed size={18}/>}</button>
+         <button type="button" onClick={useCurrentLocation} disabled={locating} aria-label="Use my current location" title="Use my current location" className="shrink-0 rounded-md p-1 text-yellow-900 hover:bg-yellow-400/20 disabled:opacity-60">{locating?<LoaderCircle size={18} className="animate-spin"/>:<LocateFixed size={18}/>}</button>
         </label>
         {activeField==='from'&&<ul role="listbox" aria-label="Pickup suggestions" className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-ink/10 bg-white shadow-xl">
-         <li><button type="button" onMouseDown={e=>{e.preventDefault();setActiveField(null);setMapPickerField('from')}} className="flex w-full items-center gap-2.5 bg-paper/70 px-3.5 py-2.5 text-left text-sm font-bold text-purple hover:bg-lime/40"><MapPin size={16} className="shrink-0"/>Set location on map</button></li>
-         {searchingPlaces&&<li className="flex items-center gap-2 border-t border-ink/5 px-3.5 py-2.5 text-xs font-semibold text-ink/60"><LoaderCircle size={14} className="animate-spin text-purple"/>Searching locations...</li>}
-         {suggestions.map(item=><li key={item.id}><button type="button" onMouseDown={e=>{e.preventDefault();selectSuggestion('from',item)}} className="flex w-full items-start gap-2.5 border-t border-ink/5 px-3.5 py-2.5 text-left hover:bg-paper"><MapPin size={16} className="mt-0.5 shrink-0 text-purple"/><span className="min-w-0"><span className="block truncate text-sm font-semibold text-ink">{item.title}</span><span className="block truncate text-xs text-ink/60">{item.subtitle}</span></span></button></li>)}
+         <li><button type="button" onMouseDown={e=>{e.preventDefault();setActiveField(null);setMapPickerField('from')}} className="flex w-full items-center gap-2.5 bg-paper/70 px-3.5 py-2.5 text-left text-sm font-bold text-yellow-900 hover:bg-yellow-400/40"><MapPin size={16} className="shrink-0"/>Set location on map</button></li>
+         {searchingPlaces&&<li className="flex items-center gap-2 border-t border-ink/5 px-3.5 py-2.5 text-xs font-semibold text-ink/60"><LoaderCircle size={14} className="animate-spin text-yellow-900"/>Searching locations...</li>}
+         {suggestions.map(item=><li key={item.id}><button type="button" onMouseDown={e=>{e.preventDefault();selectSuggestion('from',item)}} className="flex w-full items-start gap-2.5 border-t border-ink/5 px-3.5 py-2.5 text-left hover:bg-paper"><MapPin size={16} className="mt-0.5 shrink-0 text-yellow-900"/><span className="min-w-0"><span className="block truncate text-sm font-semibold text-ink">{item.title}</span><span className="block truncate text-xs text-ink/60">{item.subtitle}</span></span></button></li>)}
         </ul>}
        </div>
-       <button type="button" onClick={swapLocations} aria-label="Swap pickup and drop locations" title="Swap locations" className="absolute right-12 top-1/2 z-10 -translate-y-1/2 rounded-full border border-ink/10 bg-white p-1.5 text-ink shadow-sm transition hover:bg-lime"><ArrowUpDown size={14}/></button>
+       <button type="button" onClick={swapLocations} aria-label="Swap pickup and drop locations" title="Swap locations" className="absolute right-12 top-1/2 z-10 -translate-y-1/2 rounded-full border border-ink/10 bg-white p-1.5 text-ink shadow-sm transition hover:bg-yellow-400"><ArrowUpDown size={14}/></button>
        <div className="relative">
         <label className="flex items-center gap-3 rounded-lg bg-paper px-4">
          <MapPin aria-hidden="true" size={18} className="shrink-0 text-ink"/>
@@ -247,19 +247,19 @@ export default function Hero({ride,setRide,onCheckoutChange}){
          <input id="drop-location" autoComplete="off" value={trip.to} onFocus={()=>setActiveField('to')} onBlur={()=>setActiveField(f=>f==='to'?null:f)} onChange={e=>{setTrip({...trip,to:e.target.value});setCoords(c=>({...c,to:null}));setActiveField('to');setMsg('')}} onKeyDown={e=>e.key==='Escape'&&setActiveField(null)} placeholder="Enter drop location" className="h-16 min-w-0 w-full bg-transparent py-5 text-base outline-none sm:text-lg"/>
         </label>
         {activeField==='to'&&<ul role="listbox" aria-label="Drop suggestions" className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-ink/10 bg-white shadow-xl">
-         <li><button type="button" onMouseDown={e=>{e.preventDefault();setActiveField(null);setMapPickerField('to')}} className="flex w-full items-center gap-2.5 bg-paper/70 px-3.5 py-2.5 text-left text-sm font-bold text-purple hover:bg-lime/40"><MapPin size={16} className="shrink-0"/>Set location on map</button></li>
-         {searchingPlaces&&<li className="flex items-center gap-2 border-t border-ink/5 px-3.5 py-2.5 text-xs font-semibold text-ink/60"><LoaderCircle size={14} className="animate-spin text-purple"/>Searching locations...</li>}
+         <li><button type="button" onMouseDown={e=>{e.preventDefault();setActiveField(null);setMapPickerField('to')}} className="flex w-full items-center gap-2.5 bg-paper/70 px-3.5 py-2.5 text-left text-sm font-bold text-yellow-900 hover:bg-yellow-400/40"><MapPin size={16} className="shrink-0"/>Set location on map</button></li>
+         {searchingPlaces&&<li className="flex items-center gap-2 border-t border-ink/5 px-3.5 py-2.5 text-xs font-semibold text-ink/60"><LoaderCircle size={14} className="animate-spin text-yellow-900"/>Searching locations...</li>}
          {suggestions.map(item=><li key={item.id}><button type="button" onMouseDown={e=>{e.preventDefault();selectSuggestion('to',item)}} className="flex w-full items-start gap-2.5 border-t border-ink/5 px-3.5 py-2.5 text-left hover:bg-paper"><MapPin size={16} className="mt-0.5 shrink-0 text-ink"/><span className="min-w-0"><span className="block truncate text-sm font-semibold text-ink">{item.title}</span><span className="block truncate text-xs text-ink/60">{item.subtitle}</span></span></button></li>)}
         </ul>}
        </div>
       </div>
       <button className="btn mt-4 w-full bg-ink text-white">See prices</button>
-      {msg&&<p aria-live="polite" className="mt-2 text-sm font-semibold text-purple">{msg}</p>}
+      {msg&&<p aria-live="polite" className="mt-2 text-sm font-semibold text-yellow-900">{msg}</p>}
      </form>
     </>:<div>
      <div className="mb-4 flex items-center justify-between gap-3">
       <button type="button" onClick={()=>{setStep('route');setBooking(null)}} className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-3 py-1.5 text-sm font-bold hover:bg-paper"><ArrowLeft size={16}/>Edit route</button>
-      {km&&<span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink/70"><Clock size={14} className="text-purple"/>~{km} km · {travelMin} min</span>}
+      {km&&<span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink/70"><Clock size={14} className="text-yellow-900"/>~{km} km · {travelMin} min</span>}
      </div>
      <h1 className="mb-2 text-3xl font-extrabold tracking-tight md:text-4xl">Choose a ride</h1>
      <p className="mb-4 truncate text-sm text-ink/65">{trip.from} → {trip.to}</p>
@@ -267,17 +267,17 @@ export default function Hero({ride,setRide,onCheckoutChange}){
       {RIDES.map(({id,name,icon:I,baseFare,perKm,etaMin,text})=>{
        const selected=ride===id
        const price=Math.round(baseFare+(km||3)*perKm)
-       return <button type="button" key={id} onClick={()=>setRide(id)} aria-pressed={selected} className={`flex w-full items-center gap-3.5 rounded-xl border-2 p-3.5 text-left transition ${selected?'border-purple bg-purple/5':'border-transparent bg-paper/60 hover:border-ink/15'}`}>
-        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${selected?'bg-purple text-white':'bg-white text-ink'}`}><I size={24}/></span>
+       return <button type="button" key={id} onClick={()=>setRide(id)} aria-pressed={selected} className={`flex w-full items-center gap-3.5 rounded-xl border-2 p-3.5 text-left transition ${selected?'border-yellow-500 bg-yellow-400/20':'border-transparent bg-paper/60 hover:border-ink/15'}`}>
+        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${selected?'bg-yellow-400 text-ink':'bg-white text-ink'}`}><I size={24}/></span>
         <span className="min-w-0 flex-1">
-         <span className="flex items-center gap-2"><span className="font-extrabold text-ink">{name}</span><span className="text-xs font-semibold text-purple">{etaMin} min away</span></span>
+         <span className="flex items-center gap-2"><span className="font-extrabold text-ink">{name}</span><span className="text-xs font-semibold text-yellow-900">{etaMin} min away</span></span>
          <span className="block truncate text-xs text-ink/65">{text}</span>
         </span>
         <span className="shrink-0 text-right font-extrabold text-ink">₹{price}</span>
        </button>
       })}
       <div className="border-t border-ink/10 pt-4"><PaymentOptions value={paymentMethod} onChange={setPaymentMethod}/></div>
-      <button type="button" onClick={openCheckout} disabled={!!booking&&booking.status!=='completed'} className="btn mt-2 w-full bg-lime text-ink disabled:opacity-60">Book {r.name}</button>
+      <button type="button" onClick={openCheckout} disabled={!!booking&&booking.status!=='completed'} className="btn mt-2 w-full btn-primary text-ink disabled:opacity-60">Book {r.name}</button>
       <p className="text-center text-xs text-ink/55">{user?'Review your trip and payment at checkout.':'Log in or sign up to book your ride.'}</p>
      </div>
     </div>}
@@ -286,14 +286,14 @@ export default function Hero({ride,setRide,onCheckoutChange}){
     <div className="w-full rounded-xl border border-ink/10 bg-white p-5 shadow-xl">
      {!booking?<>
       <div className="flex items-center gap-3">
-       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-lime"><Navigation size={21}/></span>
+       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-yellow-400"><Navigation size={21}/></span>
        <div>
         <p className="font-bold">Transparent fares, instant pickup</p>
         <p className="text-sm text-ink/65">Enter pickup and drop to see your fare estimate and match with a nearby rider.</p>
        </div>
       </div>
       <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-ink/60">
-       <span className="h-2 w-2 rounded-full bg-purple"/>Choose ride
+       <span className="h-2 w-2 rounded-full bg-yellow-400"/>Choose ride
        <span className="h-px flex-1 bg-ink/15"/><span className="h-2 w-2 rounded-full bg-ink/20"/>Match rider
        <span className="h-px flex-1 bg-ink/15"/><span className="h-2 w-2 rounded-full bg-ink/20"/>Share OTP
       </div>
@@ -301,18 +301,18 @@ export default function Hero({ride,setRide,onCheckoutChange}){
       <div className="mb-3 flex items-start justify-between gap-2">
        <div>
         <div className="flex items-center gap-1.5">
-         <p className="text-xs font-bold uppercase tracking-wide text-purple">Booking #{booking.id}</p>
-         <button type="button" onClick={()=>setShowRouteMap(true)} aria-label="View route on map" title="View route on map" className="inline-flex items-center justify-center rounded-md bg-purple/10 p-1 text-purple transition hover:bg-purple hover:text-white"><Map size={14}/></button>
+         <p className="text-xs font-bold uppercase tracking-wide text-yellow-900">Booking #{booking.id}</p>
+         <button type="button" onClick={()=>setShowRouteMap(true)} aria-label="View route on map" title="View route on map" className="inline-flex items-center justify-center rounded-md bg-yellow-400/20 p-1 text-yellow-900 transition hover:bg-yellow-400 hover:text-ink"><Map size={14}/></button>
         </div>
         <h2 className="mt-0.5 text-lg font-extrabold">{booking.status==='searching'?'Finding your rider...':booking.status==='assigned'?`Arriving in ${booking.eta} min`:'Trip completed'}</h2>
        </div>
        <button type="button" onClick={()=>{setBooking(null);setShowRouteMap(false)}} aria-label="Close booking panel" className="rounded-full p-1 hover:bg-paper"><X size={18}/></button>
       </div>
-      {booking.payment&&<p className="mb-3 rounded-lg bg-purple/5 p-3 text-xs font-semibold text-purple">{PAYMENT_METHODS.find(method=>method.id===booking.payment.method).label} · {booking.payment.status==='cash-due'?`${formatMoney(booking.fare)} due after trip`:'Payment complete'}</p>}
+      {booking.payment&&<p className="mb-3 rounded-lg bg-yellow-400/20 p-3 text-xs font-semibold text-yellow-900">{PAYMENT_METHODS.find(method=>method.id===booking.payment.method).label} · {booking.payment.status==='cash-due'?`${formatMoney(booking.fare)} due after trip`:'Payment complete'}</p>}
       <ol className="mb-3 grid grid-cols-3 gap-2 text-center text-xs font-semibold">
-       <li className="rounded-lg bg-lime/60 p-2"><Check size={15} className="mx-auto mb-1"/>Confirmed</li>
-       <li className={`rounded-lg p-2 ${booking.status==='searching'?'bg-purple/10 text-purple':'bg-lime/60'}`}>{booking.status==='searching'?<LoaderCircle size={15} className="mx-auto mb-1 animate-spin"/>:<Check size={15} className="mx-auto mb-1"/>}{booking.status==='searching'?'Matching':'Rider matched'}</li>
-       <li className={`rounded-lg p-2 ${booking.status==='completed'?'bg-lime/60':booking.status==='assigned'?'bg-purple/10 text-purple':'bg-paper text-ink/50'}`}>{booking.status==='completed'?<Check size={15} className="mx-auto mb-1"/>:<RideIcon size={15} className="mx-auto mb-1"/>}{booking.status==='completed'?'Completed':'Pickup'}</li>
+       <li className="rounded-lg bg-yellow-400/60 p-2"><Check size={15} className="mx-auto mb-1"/>Confirmed</li>
+       <li className={`rounded-lg p-2 ${booking.status==='searching'?'bg-yellow-400/20 text-yellow-900':'bg-yellow-400/60'}`}>{booking.status==='searching'?<LoaderCircle size={15} className="mx-auto mb-1 animate-spin"/>:<Check size={15} className="mx-auto mb-1"/>}{booking.status==='searching'?'Matching':'Rider matched'}</li>
+       <li className={`rounded-lg p-2 ${booking.status==='completed'?'bg-yellow-400/60':booking.status==='assigned'?'bg-yellow-400/20 text-yellow-900':'bg-paper text-ink/50'}`}>{booking.status==='completed'?<Check size={15} className="mx-auto mb-1"/>:<RideIcon size={15} className="mx-auto mb-1"/>}{booking.status==='completed'?'Completed':'Pickup'}</li>
       </ol>
       {booking.status==='searching'&&<div className="rounded-lg bg-paper p-3">
        <div className="flex items-center gap-3">
@@ -330,23 +330,23 @@ export default function Hero({ride,setRide,onCheckoutChange}){
       {booking.status==='assigned'&&<div className="rounded-lg bg-paper p-3">
        <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-purple font-extrabold text-white">{booking.driver.name[0]}</span>
+         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-yellow-400 font-extrabold text-ink">{booking.driver.name[0]}</span>
          <div className="min-w-0">
-          <p className="truncate font-bold">{booking.driver.name} <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-ink/75"><Star size={12} className="fill-lime text-ink"/>{booking.driver.rating}</span></p>
+          <p className="truncate font-bold">{booking.driver.name} <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-ink/75"><Star size={12} className="fill-brand text-ink"/>{booking.driver.rating}</span></p>
           <p className="truncate text-xs text-ink/65">{booking.driver.vehicle} · {booking.driver.plate}</p>
          </div>
         </div>
         <div className="shrink-0 rounded-lg bg-ink px-2.5 py-1.5 text-center text-white">
-         <span className="block text-[10px] uppercase tracking-wider text-lime">OTP</span>
+         <span className="block text-[10px] uppercase tracking-wider text-yellow-400">OTP</span>
          <span className="text-sm font-extrabold tracking-widest">{booking.otp}</span>
         </div>
        </div>
        <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 text-xs font-semibold text-ink/75">
-        <span className="inline-flex items-center gap-1"><ShieldCheck size={14} className="text-purple"/>Share OTP at pickup</span>
+        <span className="inline-flex items-center gap-1"><ShieldCheck size={14} className="text-yellow-900"/>Share OTP at pickup</span>
         <span className="text-sm font-extrabold text-ink">₹{booking.fare}</span>
        </div>
        <div className="mt-3 flex gap-2">
-        <button type="button" onClick={()=>setBooking(b=>({...b,status:'completed'}))} className="btn flex-1 bg-lime py-2 text-xs">Complete Trip</button>
+        <button type="button" onClick={()=>setBooking(b=>({...b,status:'completed'}))} className="btn flex-1 btn-primary py-2 text-xs">Complete Trip</button>
         <button type="button" onClick={()=>setBooking(null)} className="rounded-lg border border-ink/20 bg-white px-3 py-2 text-xs font-bold hover:bg-ink/5">Cancel</button>
        </div>
       </div>}
@@ -372,7 +372,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
    <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl">
     <div className="flex items-center justify-between border-b border-ink/10 px-5 py-3.5">
      <div className="min-w-0">
-      <p className="text-xs font-bold uppercase tracking-wide text-purple">Booking #{booking.id}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-yellow-900">Booking #{booking.id}</p>
       <p className="truncate text-sm font-bold text-ink">{booking.from} → {booking.to}</p>
      </div>
      <button type="button" onClick={()=>setShowRouteMap(false)} aria-label="Close map popup" className="rounded-full p-1.5 hover:bg-paper"><X size={18}/></button>

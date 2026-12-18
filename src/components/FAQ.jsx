@@ -14,19 +14,19 @@ export default function FAQ() {
   return <section id="faq" aria-labelledby="faq-title" className="wrap pb-16 pt-4">
     <div className="space-y-7">
       <div>
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-purple">Here to help</p>
+        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-yellow-900">Here to help</p>
         <h2 id="faq-title" className="h2">Frequently asked questions</h2>
         <p className="mt-4 text-base leading-relaxed text-ink/75">A few things to know before your next ride.</p>
       </div>
       <div className="divide-y divide-ink/10 overflow-hidden rounded-xl border border-ink/15 bg-white">
         {QUESTIONS.map(([question, answer], index) => <details key={question} open={index === 0} className="group">
-          <summary className="faq-summary flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-base font-bold transition hover:bg-paper group-open:text-purple sm:px-6">
+          <summary className="faq-summary flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-base font-bold transition hover:bg-paper group-open:text-yellow-900 sm:px-6">
             <span>{question}</span><ChevronDown size={20} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"/>
           </summary>
           <p className="px-5 pb-5 text-sm leading-relaxed text-ink/80 sm:px-6">{answer}</p>
         </details>)}
       </div>
     </div>
-    <p className="mt-6 text-sm text-ink/65">For more details, visit our <a href="#privacy-center" className="rounded font-bold text-purple underline underline-offset-4">Privacy Center</a>.</p>
+    <p className="mt-6 text-sm text-ink/65">For more details, visit our <a href="#privacy-center" className="rounded font-bold text-yellow-900 underline underline-offset-4">Privacy Center</a>.</p>
   </section>
 }

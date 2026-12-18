@@ -71,16 +71,16 @@ export default function AuthModal({initialMode, onClose, onSuccess = onClose}) {
             <label className="block text-sm font-semibold" htmlFor="auth-password">Password</label>
             <div className="relative">
               <input id="auth-password" name="password" type={showPassword ? 'text' : 'password'} value={form.password} onChange={update} autoComplete={signup ? 'new-password' : 'current-password'} required minLength={signup ? 8 : undefined} maxLength={128} aria-describedby={signup ? 'password-hint' : undefined} placeholder={signup ? 'Create a password' : 'Enter your password'} className={`${inputClass} pr-12`}/>
-              <button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-2 top-3 rounded-md p-2 text-ink/60 hover:text-purple">{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
+              <button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-2 top-3 rounded-md p-2 text-ink/60 hover:text-yellow-900">{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
             </div>
             {signup && <p id="password-hint" className="mt-1.5 text-xs text-ink/60">Use at least 8 characters.</p>}
           </div>
           {signup && <label className="block text-sm font-semibold" htmlFor="auth-confirm">Confirm password<input id="auth-confirm" name="confirm" type={showPassword ? 'text' : 'password'} value={form.confirm} onChange={update} autoComplete="new-password" required minLength={8} maxLength={128} placeholder="Re-enter your password" className={inputClass}/></label>}
           {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-medium text-red-700">{error}</p>}
-          <button type="submit" className="btn w-full bg-purple text-white disabled:translate-y-0">{busy && <LoaderCircle size={18} className="animate-spin" aria-hidden="true"/>}{busy ? 'Please wait…' : signup ? 'Create account' : 'Log in'}</button>
+          <button type="submit" className="btn btn-primary w-full disabled:translate-y-0">{busy && <LoaderCircle size={18} className="animate-spin" aria-hidden="true"/>}{busy ? 'Please wait…' : signup ? 'Create account' : 'Log in'}</button>
         </fieldset>
       </form>
-      <p className="mt-5 text-center text-sm text-ink/70">{signup ? 'Already have an account?' : 'New to Bykse?'}{' '}<button type="button" disabled={busy} onClick={changeMode} className="rounded font-bold text-purple hover:underline disabled:opacity-50">{signup ? 'Log in' : 'Sign up'}</button></p>
+      <p className="mt-5 text-center text-sm text-ink/70">{signup ? 'Already have an account?' : 'New to Bykse?'}{' '}<button type="button" disabled={busy} onClick={changeMode} className="rounded font-bold text-yellow-900 hover:underline disabled:opacity-50">{signup ? 'Log in' : 'Sign up'}</button></p>
     </div>
   </dialog>
 }
