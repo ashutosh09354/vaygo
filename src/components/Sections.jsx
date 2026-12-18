@@ -2,10 +2,11 @@ import {useState} from 'react'
 import {IndianRupee,Zap,BadgeCheck,ShieldCheck,MousePointerClick,ReceiptText,Check,Star,X} from 'lucide-react'
 import {RIDES,REVIEWS} from '../data'
 import Photo from './Photo'
+import {images} from '../assets/images'
 export function Services({setRide}){return <section id="services" className="wrap py-16">
  <h2 className="h2 mb-8">What we offer</h2>
  <div className="grid gap-5 md:grid-cols-3">{RIDES.map(r=><article key={r.id} className="group border-b-4 border-ink pb-4 hover:border-yellow-500">
-  <Photo src={r.img} alt={`${r.name} on a city street`} className={`h-56 w-full rounded-lg ${r.imgClass||''}`}/>
+  <Photo {...r.img} sizes="(min-width: 1152px) 358px, (min-width: 768px) calc((100vw - 80px) / 3), calc(100vw - 40px)" alt={r.name} className={`h-56 w-full rounded-lg ${r.imgClass||''}`}/>
   <h3 className="mt-4 flex items-center gap-2 text-2xl font-extrabold"><r.icon className="text-yellow-900"/>{r.name}</h3><p className="text-ink/70">{r.text}</p>
   <a href="#home" onClick={()=>setRide(r.id)} className="mt-2 inline-block font-bold text-yellow-900 underline-offset-4 group-hover:underline">Book {r.name}</a></article>)}</div></section>}
 export function Why(){const items=[[IndianRupee,'Affordable fares','Options for every budget.'],[Zap,'Quick pickups','Matched with partners near you.'],[BadgeCheck,'Verified driver partners','Documents checked before onboarding.'],[ShieldCheck,'Safe and reliable rides','Trip details you can share with family.'],[MousePointerClick,'Easy booking','Pickup, drop, ride type. Done.'],[ReceiptText,'Transparent pricing','See the estimate before you confirm.']]
@@ -26,7 +27,7 @@ export function Driver(){
   setRefId(`VP${Math.random().toString(36).slice(2,7).toUpperCase()}`)
  }
  return <section id="drive" className="grid bg-yellow-400 lg:grid-cols-2">
-  <Photo src="/images/driver.jpg" alt="Bike, auto, and cab driver partners beside their vehicles" className="h-80 w-full lg:h-full"/>
+  <Photo {...images.driver} sizes="(min-width: 1024px) 50vw, 100vw" alt="Bike, auto, and cab driver partners beside their vehicles" className="h-80 w-full lg:h-full"/>
   <div className="px-5 py-14 lg:px-14"><h2 className="h2">Your Vehicle. Your Earnings. Your Freedom.</h2><p className="my-4">For bike, auto and cab drivers.</p>
    <ul className="mb-6 space-y-2 font-semibold">{['Flexible working hours','Extra earning opportunities','Simple registration process'].map(t=><li key={t} className="flex gap-2"><Check/>{t}</li>)}</ul>
    {!open&&!refId&&<button type="button" onClick={()=>setOpen(true)} className="btn bg-ink text-white">Become a Partner</button>}

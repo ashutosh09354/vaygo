@@ -9,7 +9,15 @@ Login or signup is required to book a ride. Guests can enter a route and compare
 
 Demo accounts use localStorage with salted PBKDF2 password hashes; the active account email is in sessionStorage. Password hashing requires localhost or HTTPS. Use throwaway passwords. Browser storage can be edited by the user, so this does not provide real authentication or protect bookings/data. Production authentication requires a backend or hosted authentication provider. There is no email verification or password recovery in this frontend demo.
 
-Add photos to public/images: rider.jpg, bike.jpg, auto.jpg, cab.jpg, driver.jpg (compressed, about 1600px wide; use licensed photos).
+Images are served locally with responsive WebP sources and PNG/JPEG fallbacks. The originals live in `assets/image-sources/`; generated files in `src/assets/images/` are committed and imported through Vite so production filenames include content hashes. Below-fold images load lazily; the navigation logo loads eagerly. Image dimensions reserve space while loading.
+
+After replacing an original, run `npm run images:optimize` and commit the generated files. Normal builds use the committed images and do not download or re-encode anything. Configure your production host to serve `/assets/` with `Cache-Control: public, max-age=31536000, immutable` and revalidate HTML on each visit.
+
+The ride image originals were copied from the URLs already used by the site (confirm image licensing before launch):
+
+- Bike: https://asset.autocarindia.com/static/models/colors/20260416_075433_5f5b1375.png?w=728&q=75&fm=auto
+- Auto: https://static.vecteezy.com/system/resources/thumbnails/066/114/941/small/cng-auto-car-silhouette-line-art-illustration-of-eco-friendly-rickshaw-free-png.png
+- Cab: https://png.pngtree.com/png-clipart/20230330/ourmid/pngtree-taxi-yellow-taxi-cartoon-png-image_6673884.png
 
 The footer links to **Careers** at `#careers`. Visitors can filter career interests by team. Each **Apply** link opens an email to `support@vaygo.in` with the selected role in the subject. Role availability should be confirmed with the team. No application form is displayed, and nothing is automatically submitted or saved.
 
