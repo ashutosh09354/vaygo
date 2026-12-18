@@ -62,7 +62,7 @@ export default function AuthModal({initialMode, onClose, onSuccess = onClose}) {
       <button type="button" onClick={onClose} disabled={busy} aria-label="Close account form" className="absolute right-4 top-4 rounded-full p-2 hover:bg-paper disabled:opacity-50"><X size={20}/></button>
       <div className="mb-5"><Logo/></div>
       <h2 id="auth-title" className="text-3xl font-extrabold tracking-tight">{signup ? 'Create your account' : 'Welcome back'}</h2>
-      <p id="auth-description" className="mt-2 text-sm text-ink/65">{signup ? 'Join VAYGO and get ready for your next ride.' : 'Log in to your VAYGO account.'}</p>
+      <p id="auth-description" className="mt-2 text-sm text-ink/65">{signup ? 'Join Bykse and get ready for your next ride.' : 'Log in to your Bykse account.'}</p>
       <form onSubmit={submit} className="mt-6" aria-busy={busy}>
         <fieldset disabled={busy} className="space-y-4 disabled:opacity-70">
           {signup && <label className="block text-sm font-semibold" htmlFor="auth-name">Full name<input autoFocus id="auth-name" name="name" value={form.name} onChange={update} autoComplete="name" required minLength={2} maxLength={80} placeholder="Your full name" className={inputClass}/></label>}
@@ -80,7 +80,7 @@ export default function AuthModal({initialMode, onClose, onSuccess = onClose}) {
           <button type="submit" className="btn w-full bg-purple text-white disabled:translate-y-0">{busy && <LoaderCircle size={18} className="animate-spin" aria-hidden="true"/>}{busy ? 'Please wait…' : signup ? 'Create account' : 'Log in'}</button>
         </fieldset>
       </form>
-      <p className="mt-5 text-center text-sm text-ink/70">{signup ? 'Already have an account?' : 'New to VAYGO?'}{' '}<button type="button" disabled={busy} onClick={changeMode} className="rounded font-bold text-purple hover:underline disabled:opacity-50">{signup ? 'Log in' : 'Sign up'}</button></p>
+      <p className="mt-5 text-center text-sm text-ink/70">{signup ? 'Already have an account?' : 'New to Bykse?'}{' '}<button type="button" disabled={busy} onClick={changeMode} className="rounded font-bold text-purple hover:underline disabled:opacity-50">{signup ? 'Log in' : 'Sign up'}</button></p>
     </div>
   </dialog>
 }

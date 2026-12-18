@@ -1,4 +1,4 @@
-# VAYGO
+# Bykse
 Run: `npm install && npm run dev`
 
 Source layout: `src/pages/` contains Home, Careers, PrivacyCenter, and Checkout. `src/components/` contains shared UI and homepage sections. `src/auth/` contains the account context. `src/App.jsx` chooses the page and renders the shared navigation and footer.

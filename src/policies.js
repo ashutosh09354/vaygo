@@ -9,7 +9,7 @@ export const POLICIES = [
     ],
   },
   {
-    id: 'terms', title: 'Terms & Conditions', summary: 'Using VAYGO and understanding the booking experience.',
+    id: 'terms', title: 'Terms & Conditions', summary: 'Using Bykse and understanding the booking experience.',
     sections: [
       ['Using your account', 'Log in or create an account before booking a ride. You can review ride options and estimated fares before signing in. Keep your login details private and use information you are comfortable entering into this website.'],
       ['Fares and trip estimates', 'Displayed fares are calculated from the selected ride’s base fare and estimated distance. Travel times, distances, and pickup times are estimates. The checkout page shows the total before you confirm.'],

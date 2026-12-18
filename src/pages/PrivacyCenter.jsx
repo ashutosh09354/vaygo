@@ -17,12 +17,12 @@ export default function PrivacyCenter({activePolicy}) {
   }, [activePolicy])
 
   return <div className="wrap py-8 md:py-14">
-    <a href="#home" className="mb-7 inline-flex items-center gap-2 rounded-lg text-sm font-bold hover:text-purple"><ArrowLeft size={17}/>Back to VAYGO</a>
+    <a href="#home" className="mb-7 inline-flex items-center gap-2 rounded-lg text-sm font-bold hover:text-purple"><ArrowLeft size={17}/>Back to Bykse</a>
     <div className="rounded-2xl bg-paper p-6 sm:p-9">
       <span className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-purple text-white"><ShieldCheck size={26} aria-hidden="true"/></span>
       <p className="mb-2 text-xs font-bold uppercase tracking-widest text-purple">Your information. Your choices.</p>
       <h1 ref={titleRef} tabIndex={-1} className="text-4xl font-extrabold tracking-tight md:text-5xl">Privacy Center</h1>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65 sm:text-base">Find all VAYGO policies in one place. Learn how your account, location, trip information, and payment details are handled.</p>
+      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65 sm:text-base">Find all Bykse policies in one place. Learn how your account, location, trip information, and payment details are handled.</p>
     </div>
     <div className="mt-8 grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="rounded-xl border border-ink/10 bg-white p-4 lg:sticky lg:top-24">
@@ -39,7 +39,7 @@ export default function PrivacyCenter({activePolicy}) {
         </section>)}
         <section className="rounded-xl bg-purple/5 p-6">
           <h2 className="text-lg font-extrabold">Questions about these policies?</h2>
-          <p className="mt-2 text-sm text-ink/65">Contact VAYGO at <a href="mailto:support@vaygo.in" className="font-bold text-purple underline underline-offset-4">support@vaygo.in</a>.</p>
+          <p className="mt-2 text-sm text-ink/65">Contact Bykse at <a href="mailto:support@vaygo.in" className="font-bold text-purple underline underline-offset-4">support@vaygo.in</a>.</p>
         </section>
       </div>
     </div>

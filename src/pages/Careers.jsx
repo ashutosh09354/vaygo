@@ -19,7 +19,7 @@ export default function Careers() {
   }, [])
 
   return <div id="careers-page" className="wrap scroll-mt-24 py-5 md:py-7">
-    <a href="#home" className="mb-3 inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold hover:text-purple"><ArrowLeft size={20}/>Back to VAYGO</a>
+    <a href="#home" className="mb-3 inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold hover:text-purple"><ArrowLeft size={20}/>Back to Bykse</a>
     <section className="grid gap-3 pb-6 pt-2 md:grid-cols-3" aria-label="Working together">
       {[[Zap, 'Build with purpose', 'Work on experiences that help people get where they need to go.'], [Users, 'Create together', 'Connect ideas across technology, operations, and rider support.'], [HeartHandshake, 'Put people first', 'Bring empathy to the way riders and driver partners experience travel.']].map(([Icon, title, description]) => <article key={title} className="rounded-xl border border-purple/20 bg-paper p-4 shadow-sm"><div className="flex items-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-purple/10"><Icon size={21} className="text-purple" aria-hidden="true"/></span><h2 className="text-base font-extrabold leading-snug">{title}</h2></div><p className="mt-2 text-sm leading-relaxed text-ink/85">{description}</p></article>)}
     </section>
@@ -35,6 +35,6 @@ export default function Careers() {
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-3"><span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink/85"><MapPin size={17}/>Bengaluru</span><a href={`mailto:support@vaygo.in?subject=${encodeURIComponent(`Career application: ${role.title}`)}`} className="btn bg-purple px-4 py-2 text-sm text-white" aria-label={`Apply for ${role.title} by email`}>Apply<ArrowRight size={18}/></a></div>
       </article>)}</div>
     </section>
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/20 bg-paper p-4 sm:p-5"><div><h2 className="text-lg font-extrabold">Want to drive with VAYGO?</h2><p className="mt-1 text-sm leading-relaxed text-ink/85">Explore our driver partner registration instead.</p></div><a href="#drive" className="btn bg-ink px-4 py-2 text-sm text-white">Become a partner<ArrowRight size={18}/></a></div>
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/20 bg-paper p-4 sm:p-5"><div><h2 className="text-lg font-extrabold">Want to drive with Bykse?</h2><p className="mt-1 text-sm leading-relaxed text-ink/85">Explore our driver partner registration instead.</p></div><a href="#drive" className="btn bg-ink px-4 py-2 text-sm text-white">Become a partner<ArrowRight size={18}/></a></div>
   </div>
 }

@@ -353,7 +353,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
       {booking.status==='completed'&&<div className="rounded-lg bg-paper p-3">
        <p className="font-bold">You arrived safely!</p>
        <p className="mt-1 text-sm text-ink/70">{booking.ride} with {booking.driver.name} · {formatMoney(booking.fare)}</p>
-       <p className="mt-1 text-xs text-ink/60">{booking.payment?.status==='cash-due'?'Please pay your driver in cash.':'Payment complete. Thank you for riding with VAYGO.'}</p>
+       <p className="mt-1 text-xs text-ink/60">{booking.payment?.status==='cash-due'?'Please pay your driver in cash.':'Payment complete. Thank you for riding with Bykse.'}</p>
        <button type="button" onClick={()=>setBooking(null)} className="btn mt-3 w-full bg-ink py-2 text-xs text-white">Book Another Ride</button>
       </div>}
      </div>}

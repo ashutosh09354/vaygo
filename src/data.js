@@ -1,5 +1,5 @@
 import {Bike,CarTaxiFront,Car} from 'lucide-react'
-export const BRAND='VAYGO'
+export const BRAND='Bykse'
 export const RIDES=[
 {id:'bike',name:'Bike Taxi',icon:Bike,baseFare:19,perKm:8,etaMin:3,speedKmh:28,text:'Beat traffic with quick, solo two-wheeler rides.',img:'https://asset.autocarindia.com/static/models/colors/20260416_075433_5f5b1375.png?w=728&q=75&fm=auto'},
 {id:'auto',name:'Auto',icon:CarTaxiFront,fare:35,baseFare:30,perKm:14,etaMin:4,speedKmh:22,text:'Breezy, metered-style rides for everyday errands.',img:'https://static.vecteezy.com/system/resources/thumbnails/066/114/941/small/cng-auto-car-silhouette-line-art-illustration-of-eco-friendly-rickshaw-free-png.png',imgClass:'object-contain p-3'},

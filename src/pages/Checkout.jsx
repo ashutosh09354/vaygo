@@ -84,7 +84,7 @@ export default function Checkout({trip, initialPayment, onBack, onConfirm, onVie
         <div className="flex justify-between gap-4 border-t border-ink/10 pt-3"><dt>{receipt.payment.status === 'cash-due' ? 'Due after trip' : 'Amount paid'}</dt><dd className="text-xl font-extrabold">{formatMoney(trip.fare)}</dd></div>
       </dl>
       <button type="button" onClick={onViewRide} className="btn w-full bg-ink text-white">View your ride<ArrowRight size={18}/></button>
-      <p className="mt-4 text-xs text-ink/55">Thank you for choosing VAYGO.</p>
+      <p className="mt-4 text-xs text-ink/55">Thank you for choosing Bykse.</p>
     </div>
   </section>
 
