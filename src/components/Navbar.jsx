@@ -13,7 +13,7 @@ export default function Navbar(){
  useEffect(()=>{const f=()=>setScrolled(window.scrollY>10);f();window.addEventListener('scroll',f);return()=>window.removeEventListener('scroll',f)},[])
  const links=LINKS.map(([l,id])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)} className="py-2 font-semibold hover:text-yellow-900">{l}</a>)
  return <><header className={`sticky top-0 z-50 transition ${scrolled||open?'bg-white/90 backdrop-blur shadow-sm':'bg-white'}`}>
-  <div className="wrap flex h-[72px] items-center justify-between"><Logo/>
+  <div className="wrap flex h-[72px] items-center justify-between"><Logo header/>
    <nav className="hidden gap-5 text-sm lg:flex">{links}</nav>
    <div className="hidden items-center gap-2 lg:flex">{accountControls}<a href="#home" className="btn bg-ink text-sm text-white">Book a Ride</a></div>
    <button className="p-2 lg:hidden" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div>
