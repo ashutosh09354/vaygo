@@ -2,7 +2,7 @@ import {useState,useEffect} from 'react'
 import {Menu,X,LogOut,UserRound} from 'lucide-react'
 import {LINKS} from '../data'
 import {useAuth} from '../auth/AuthContext'
-import AuthModal from './AuthModal'
+import AuthModal from './LazyAuthModal'
 import Logo from './Logo'
 export default function Navbar(){
  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false)

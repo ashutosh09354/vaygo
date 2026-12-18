@@ -1,11 +1,13 @@
-import {useEffect,useRef,useState} from 'react'
+import {lazy,useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowUpDown,Check,Clock,LocateFixed,LoaderCircle,Map,MapPin,Navigation,ShieldCheck,Star,X} from 'lucide-react'
 import {DRIVERS,POPULAR_PLACES,RIDES} from '../data'
-import MapPicker from './MapPicker'
-import Checkout from '../pages/Checkout'
+import Deferred from './Deferred'
 import PaymentOptions, {PAYMENT_METHODS,formatMoney} from './PaymentOptions'
-import AuthModal from './AuthModal'
+import AuthModal from './LazyAuthModal'
 import {useAuth} from '../auth/AuthContext'
+
+const MapPicker=lazy(()=>import('./MapPicker'))
+const Checkout=lazy(()=>import('../pages/Checkout'))
 
 function haversineKm(a,b){
  const R=6371,toRad=d=>d*Math.PI/180
@@ -217,7 +219,7 @@ export default function Hero({ride,setRide,onCheckoutChange}){
   ?`https://maps.google.com/maps?saddr=${encodeURIComponent(mapQuery.from)}&daddr=${encodeURIComponent(mapQuery.to)}&output=embed`
   :`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery.from||mapQuery.to||'Bengaluru, India')}&z=${mapQuery.from||mapQuery.to?14:12}&output=embed`
 
- if(checkout&&user)return <Checkout trip={checkout} initialPayment={paymentMethod} onBack={method=>{setPaymentMethod(method);closeCheckout()}} onConfirm={confirmBooking} onViewRide={closeCheckout}/>
+ if(checkout&&user)return <Deferred label="Loading checkout…"><Checkout trip={checkout} initialPayment={paymentMethod} onBack={method=>{setPaymentMethod(method);closeCheckout()}} onConfirm={confirmBooking} onViewRide={closeCheckout}/></Deferred>
 
  return <section id="home" className="relative overflow-hidden">
   <div className="wrap relative grid gap-8 py-8 lg:grid-cols-2 lg:py-14">
@@ -361,13 +363,13 @@ export default function Hero({ride,setRide,onCheckoutChange}){
    </div>
   </div>
   {authOpen&&<AuthModal initialMode="login" onClose={()=>{setAuthOpen(false);setResumeCheckout(false)}} onSuccess={()=>{setAuthOpen(false);setResumeCheckout(true)}}/>}
-  {mapPickerField&&<MapPicker field={mapPickerField} initialCoords={coords[mapPickerField]} onClose={()=>setMapPickerField(null)} onConfirm={(label,point)=>{
+  {mapPickerField&&<Deferred label="Loading map…" onClose={()=>setMapPickerField(null)}><MapPicker field={mapPickerField} initialCoords={coords[mapPickerField]} onClose={()=>setMapPickerField(null)} onConfirm={(label,point)=>{
    setTrip(t=>({...t,[mapPickerField]:label}))
    setCoords(c=>({...c,[mapPickerField]:point}))
    setMapQuery(m=>({...m,[mapPickerField]:`${point.lat},${point.lon}`}))
    setMapPickerField(null)
    setMsg('')
-  }}/>}
+  }}/></Deferred>}
   {showRouteMap&&booking&&<div className="fixed inset-0 z-50 grid place-items-center bg-ink/60 p-4" role="dialog" aria-modal="true" aria-label="Booking route map">
    <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl">
     <div className="flex items-center justify-between border-b border-ink/10 px-5 py-3.5">

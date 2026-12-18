@@ -7,8 +7,8 @@ function PhotoImage({src,srcSet,webpSrcSet,sizes,width,height,alt,className='',e
  const [bad,setBad]=useState(false)
  return bad
   ? <div role="img" aria-label={alt} className={`grid place-content-center bg-gradient-to-br from-yellow-400/15 via-paper to-yellow-400/30 ${className}`}><Navigation size={32} className="text-yellow-900/40"/></div>
-  : <picture className="contents">
+  : <picture className={`block overflow-hidden ${className}`}>
      {webpSrcSet&&<source type="image/webp" srcSet={webpSrcSet} sizes={sizes}/>}
-     <img src={src} srcSet={srcSet} sizes={sizes} width={width} height={height} alt={alt} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setBad(true)} className={`${className.includes('object-')?'':'object-cover '}${className}`}/>
+     <img src={src} srcSet={srcSet} sizes={sizes} width={width} height={height} alt={alt} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setBad(true)} className={`h-full w-full ${className.includes('object-contain')?'object-contain':'object-cover'}`}/>
     </picture>
 }

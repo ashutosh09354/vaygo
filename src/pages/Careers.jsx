@@ -9,14 +9,15 @@ export const CAREER_ROLES = [
 ]
 
 
-export default function Careers() {
+export default function Careers({showRoles=false}) {
   const [team, setTeam] = useState('All teams')
   const headingRef = useRef(null)
 
   useEffect(() => {
-    window.scrollTo({top: 0, behavior: 'instant'})
+    if(showRoles)document.getElementById('career-roles')?.scrollIntoView({block:'start',behavior:'instant'})
+    else window.scrollTo({top: 0, behavior: 'instant'})
     headingRef.current?.focus({preventScroll: true})
-  }, [])
+  }, [showRoles])
 
   return <div id="careers-page" className="wrap scroll-mt-24 py-5 md:py-7">
     <a href="#home" className="mb-3 inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold hover:text-yellow-900"><ArrowLeft size={20}/>Back to Bykse</a>

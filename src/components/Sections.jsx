@@ -27,7 +27,9 @@ export function Driver(){
   setRefId(`VP${Math.random().toString(36).slice(2,7).toUpperCase()}`)
  }
  return <section id="drive" className="grid bg-yellow-400 lg:grid-cols-2">
-  <Photo {...images.driver} sizes="(min-width: 1024px) 50vw, 100vw" alt="Bike, auto, and cab driver partners beside their vehicles" className="h-80 w-full lg:h-full"/>
+  <div className="relative h-80 min-w-0 lg:h-auto">
+   <Photo {...images.driver} sizes="(min-width: 1024px) 50vw, 100vw" alt="Bike, auto, and cab driver partners beside their vehicles" className="absolute inset-0 h-full w-full"/>
+  </div>
   <div className="px-5 py-14 lg:px-14"><h2 className="h2">Your Vehicle. Your Earnings. Your Freedom.</h2><p className="my-4">For bike, auto and cab drivers.</p>
    <ul className="mb-6 space-y-2 font-semibold">{['Flexible working hours','Extra earning opportunities','Simple registration process'].map(t=><li key={t} className="flex gap-2"><Check/>{t}</li>)}</ul>
    {!open&&!refId&&<button type="button" onClick={()=>setOpen(true)} className="btn bg-ink text-white">Become a Partner</button>}
